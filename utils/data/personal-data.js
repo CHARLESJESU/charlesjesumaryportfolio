@@ -10,5 +10,5 @@ export const personalData = {
   linkedIn: 'https://www.linkedin.com/in/charles-j-7bb299297/',
   leetcode: "https://leetcode.com/Charles2006/",
   devUsername: "said7388",
-  resume: "https://drive.google.com/file/d/1zcEi7hdxJGBKEjiFWsBbTal20Cx7mlMv/view?usp=drive_link",
+  resume: "https://drive.google.com/file/d/1JDAD2KzeeqTmMwoGxB1-8UxpvYbQsLII/view?usp=drive_link",
 }

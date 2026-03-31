@@ -14,6 +14,18 @@ function BlogCard({
   readTime = '5 Min Read'
 }) {
 
+  // Download links mapping based on project titles
+  const getDownloadLink = (projectTitle) => {
+    const downloadLinks = {
+      'Faabor — Food Donate': 'https://drive.google.com/file/d/1rLDkOorbekwqyI9dhb3pWlyCSVUcyeuW/view?usp=drive_link',
+      'Kiddo Call': 'https://drive.google.com/file/d/1j44vA0lmRmPAkpjLuZUNXKb0JkfbvhpW/view?usp=drive_link',
+      'Worknest': 'https://drive.google.com/file/d/1wl5x6a_KnDC01itM_FG6DwBjB0IAix8n/view?usp=drive_link'
+    };
+    return downloadLinks[projectTitle] || null;
+  };
+
+  const downloadLink = getDownloadLink(title);
+
   return (
     <div className="border border-[#1d293a] hover:border-[#464c6a] transition-all duration-500 bg-[#1b203e] rounded-lg relative group">
       <div className="h-44 lg:h-52 w-auto cursor-pointer overflow-hidden rounded-t-lg">
@@ -53,6 +65,18 @@ function BlogCard({
           <a href={`/projects/${encodeURIComponent(title.toLowerCase().replace(/[^a-z0-9\s-]/g, '').trim().replace(/\s+/g, '-'))}`} className="bg-violet-600 hover:bg-violet-700 text-white px-3 py-2 rounded-md text-sm no-underline inline-block">
             View Image
           </a>
+          
+          {/* download button - only show if download link exists */}
+          {downloadLink && (
+            <a 
+              href={downloadLink} 
+              target="_blank" 
+              rel="noopener noreferrer" 
+              className="bg-green-600 hover:bg-green-700 text-white px-3 py-2 rounded-md text-sm no-underline inline-block"
+            >
+              Explore
+            </a>
+          )}
         </div>
 
       </div>
